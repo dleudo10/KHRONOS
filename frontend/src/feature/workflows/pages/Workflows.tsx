@@ -50,7 +50,7 @@ const Workflows = () => {
     const menuMember = menu.anchor ? workflows.find(w => w.id === menu.anchor?.id) : undefined
     const selected = workflows.find(item => item.id === selectedId) ?? workflows[0] ?? null;
 
-    const hasFilters = search.trim() !== "" || status !== "all";
+    const hasFilters = search.trim() !== "" || status !== "active";
 
     // ── Mutaciones ───────────────────────────────────────
     const saveWorkflow = useSaveWorkflow();
@@ -59,7 +59,7 @@ const Workflows = () => {
     // ── Handlers ─────────────────────────────────────────
     const clearFilters = () => {
         setSearch("");
-        setStatus("all");
+        setStatus("active");
         setPage(1);
     };
 

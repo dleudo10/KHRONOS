@@ -19,14 +19,16 @@ const WorkflowActionsMenu = ({ top, right, onClose, menuMember, onEdit, onSelect
             right={right}
             onClose={onClose}
         >
-            <button
-                type="button"
-                role="menuitem"
-                onClick={() => navigate(`${menuMember.id}/details`)}
-            >
-                <Icon name="arrow" size={15} />
-                Ver detalle
-            </button>
+            {menuMember.is_active && (
+                <button
+                    type="button"
+                    role="menuitem"
+                    onClick={() => navigate(`${menuMember.id}/details`)}
+                >
+                    <Icon name="arrow" size={15} />
+                    Ver detalle
+                </button>
+            )}
 
             <button
                 type="button"
