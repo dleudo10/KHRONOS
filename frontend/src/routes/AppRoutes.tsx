@@ -55,10 +55,10 @@ export function AppRoutes() {
 						</Route>
 
 						<Route path="*" element={<Navigate to="/dashboard" replace />} />
-						<Route path="/preview" element={<Prueba />} />
 						<Route path="/preview2" element={<Prueba2 />} />
 
 					</Route>
+						<Route path="/preview" element={<Prueba />} />
 				</Routes>
 			</LayoutProvider>
 		</BrowserRouter>

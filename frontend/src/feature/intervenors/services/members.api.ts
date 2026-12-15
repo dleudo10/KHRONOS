@@ -33,8 +33,6 @@ export const setLeader = async (intervenorId: number, payload: HandleLeader): Pr
     return data;
 };
 
-
-/** 3. Quitar un miembro del interventor. */
 export const removeMember = async (intervenorId: number, membership_id: number): Promise<ApiResponse<null>> => {
     const { data } = await http.post<ApiResponse<null>>(ENDPOINTS.remove_member(intervenorId), {
         membership_id: membership_id

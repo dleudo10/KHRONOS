@@ -1,5 +1,5 @@
 from django.db import models
-from simple_history.models import HistoricalRecords
+from apps.core.history import OIDCHistoricalRecords
 
 class BaseModel(models.Model):
     is_active = models.BooleanField(
@@ -18,7 +18,7 @@ class BaseModel(models.Model):
         auto_now=True
     )
     
-    history = HistoricalRecords(inherit=True)
+    history = OIDCHistoricalRecords(inherit=True)
     
     def set_active(self, value: bool, user=None) -> bool:
         """Único punto que cambia el estado. Devuelve True si hubo cambio."""
@@ -26,10 +26,6 @@ class BaseModel(models.Model):
             return False
 
         self.is_active = value
-        # self._change_reason = "Activación" if value else "Desactivación"
-        # if user is not None:
-        #     self._history_user = user  # simple_history registra quién lo hizo
-
         self.save(update_fields=["is_active", "updated_at"])
         return True
     

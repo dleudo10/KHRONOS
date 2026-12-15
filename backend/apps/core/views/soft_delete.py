@@ -16,7 +16,7 @@ class SoftDeleteViewSet(
     @transaction.atomic
     def change_status(self, request, pk=None):
         instance = self.get_object()
-
+ 
         requested = request.data.get("is_active")
         new_state = not instance.is_active if requested is None else bool(requested)
 
