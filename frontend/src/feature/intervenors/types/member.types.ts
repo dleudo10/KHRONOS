@@ -13,7 +13,7 @@ export type MemberUser = {
 export type IntervenorMember = {
     id: number;
     intervenor: number;
-    user: MemberUser;
+    user: MemberUser | null;
     is_leader: boolean;
     membership_active: boolean;
     created_at: string;

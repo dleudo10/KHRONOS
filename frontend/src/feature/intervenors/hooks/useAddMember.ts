@@ -10,6 +10,6 @@ export const useAddMember = (intervenorId: number) => {
     return useMutation({
         mutationFn: async (payload: AddMemberPayload) =>
             assertSuccess(await addMember(intervenorId, payload)),
-        onSuccess: () => queryClient.invalidateQueries({ queryKey: intervenorKeys.all }),
+        onSuccess: () => { queryClient.invalidateQueries({ queryKey: intervenorKeys.all }); },
     });
 };

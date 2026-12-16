@@ -124,8 +124,6 @@ class IntervenorRepository:
         
         for membership in memberships:
             profile = profiles.get(membership.user)
-            print(profile)
-            
             results.append({
                 "id": membership.pk,
                 "intervenor_id": membership.intervenor_id,

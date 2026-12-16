@@ -21,12 +21,12 @@ export function MemberDrawer({ intervenor, onClose, onSubmit }: MemberDrawerProp
     const [submitted, setSubmitted] = useState(false);
     const [submitting, setSubmitting] = useState(false);
     const [serverError, setServerError] = useState<string | null>(null);
-    const [page, setPage] = useState(1);
+    const [page] = useState(1);
     const pageSize = 10;
     const isActive = true;
 
     const term = useDebouncedValue(search.trim());
-    const { data, isLoading, isError, isPlaceholderData } =
+    const { data, isLoading, isError } =
     useGetAssignableUsers(intervenor.id, {
         page,
         pageSize,

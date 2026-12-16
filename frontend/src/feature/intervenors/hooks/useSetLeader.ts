@@ -11,6 +11,6 @@ export const useSetLeader = (intervenorId: number) => {
     return useMutation({
         mutationFn: async (payload: HandleLeader) =>
             assertSuccess(await setLeader(intervenorId, payload)),
-        onSuccess: () => queryClient.invalidateQueries({ queryKey: intervenorKeys.all }),
+        onSuccess: () => { queryClient.invalidateQueries({ queryKey: intervenorKeys.all }); },
     });
 };

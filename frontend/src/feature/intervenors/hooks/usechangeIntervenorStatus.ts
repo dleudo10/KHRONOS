@@ -14,6 +14,6 @@ export const useChangeIntervenorStatus = () => {
     return useMutation({
         mutationFn: async ({ id, isActive }: ChangeStatusArguments) =>
             assertSuccess(await changeIntervenorStatus(id, isActive)),
-        onSuccess: () => queryClient.invalidateQueries({ queryKey: intervenorKeys.all }),
+        onSuccess: () => { queryClient.invalidateQueries({ queryKey: intervenorKeys.all }); },
     });
 };

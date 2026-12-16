@@ -20,6 +20,6 @@ export const useSaveIntervenor = () => {
                     ? await updateIntervenor(id, payload)
                     : await createIntervenor(payload),
             ),
-        onSuccess: () => queryClient.invalidateQueries({ queryKey: intervenorKeys.all }),
+        onSuccess: () => { queryClient.invalidateQueries({ queryKey: intervenorKeys.all }); },
     });
 };

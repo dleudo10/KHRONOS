@@ -9,6 +9,6 @@ export const useRemoveMember = (intervenorId: number) => {
     return useMutation({
         mutationFn: async (membership_id: number) =>
             assertSuccess(await removeMember(intervenorId = intervenorId, membership_id = membership_id)),
-        onSuccess: () => queryClient.invalidateQueries({ queryKey: intervenorKeys.all }),
+        onSuccess: () => { queryClient.invalidateQueries({ queryKey: intervenorKeys.all }); },
     });
 };

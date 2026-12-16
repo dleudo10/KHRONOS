@@ -63,7 +63,7 @@ export function MembersPanel({ intervenor }: MembersPanelProps) {
     const hasFilters = search.trim() !== "" || status !== "all";
     const menuMember = menu.anchor ? members.find(m => m.id === menu.anchor?.id) : undefined;
     const cannotLead = menuMember
-        ? !menuMember.is_leader && !menuMember.user.is_active
+        ? !menuMember.is_leader && !menuMember.user?.is_active
         : false;
 
     const clearFilters = () => {
@@ -228,7 +228,7 @@ export function MembersPanel({ intervenor }: MembersPanelProps) {
             {memberToRemove && (
                 <ConfirmDialog
                     title="¿Quitar usuario del equipo?"
-                    text={`${memberToRemove.user.external_id} dejará de pertenecer a ${intervenor.name} y no recibirá sus tareas.`}
+                    text={`${memberToRemove.user?.external_id ?? "Este usuario"} dejará de pertenecer a ${intervenor.name} y no recibirá sus tareas.`}
                     confirmLabel="Quitar del equipo"
                     onCancel={() => setMemberToRemove(null)}
                     onConfirm={handleRemove}
