@@ -8,7 +8,9 @@ from ..serializers import (
     WorkflowSerializer,
     WorkflowSaveSerializer,
     WorkflowDetailsSerializer,
-    WorkflowVersionSaveSerializer
+    WorkflowVersionSaveSerializer,
+    WorkflowSummarySerializer,
+    WorkflowSummaryKpisSerializer
 )
 from ..repositories.workflows_repository import WorkflowRepository
 
@@ -28,7 +30,7 @@ class WorkflowViewSet(SoftDeleteViewSet):
         "update": "workflows.change_workflow",
         "partial_update": "workflows.change_workflow",
         "change_status": "workflows.change_workflow",
-        # "summary": "workflows.view_metrics",
+        "summary": "workflows.view_metrics",
         "versions": "workflows.create_workflow_versions",
     }    
 
@@ -40,7 +42,14 @@ class WorkflowViewSet(SoftDeleteViewSet):
         "update": WorkflowSaveSerializer,
         "partial_update": WorkflowSaveSerializer,
         "versions": WorkflowVersionSaveSerializer,
+        "summary": WorkflowSummaryKpisSerializer,
     }
+
+    @action(detail=False, methods=["get"], url_path="summary",)    
+    def summary(self, request):
+        data = WorkflowRepository.get_summary()
+        serializer = self.get_serializer(data)
+        return Response(serializer.data, status=status.HTTP_200_OK)
 
     def get_queryset(self):
         return WorkflowRepository.list_queryset()

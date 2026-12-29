@@ -30,7 +30,7 @@ export type IntervenorPayload = {
 /** KPIs globales: `GET v1/intervenors/summary/`. */
 export type IntervenorsSummary = {
     total_intervenors: number;
-    active_intervenors: number;
+    active_intervenors: number; 
     total_users: number;
     intervenors_without_leader: number;
 };

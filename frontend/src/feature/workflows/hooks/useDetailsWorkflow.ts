@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { detailsWorkflow } from "../services/workflows.types";
+import { detailsWorkflow } from "../services/workflows.api";
 import { WorkflowKeys } from "./queryKeys";
 
 export const useDetailsWorkflow = (id: number) =>

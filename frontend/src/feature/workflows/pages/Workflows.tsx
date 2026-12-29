@@ -108,8 +108,6 @@ const Workflows = () => {
         setDrawer(null);
     };
 
-    
-
     return (
         <>
             <PageHeader
@@ -122,7 +120,6 @@ const Workflows = () => {
                 }
             />
 
-            {/* POR REVISAR */}
             <WorkflowKPIs />
 
 

@@ -1,5 +1,9 @@
 from django.db import transaction
 from django.db.models import Prefetch
+from django.db.models import (
+    Count,
+    Q
+)
 from ....models import (
     Workflow, 
     WorkflowVersion, 
@@ -144,4 +148,25 @@ class WorkflowRepository:
             pk=workflow_version_id
         )
         
-        
+    @staticmethod
+    def get_summary() -> object:
+        workflows = Workflow.objects.aggregate(
+            total_workflows=Count("id"),
+            active_workflows=Count(
+                "id",
+                filter=Q(is_active=True)
+            ),
+            inactive_workflows=Count(
+                "id",
+                filter=Q(is_active=False)
+            )
+        )
+
+        pending_versions = WorkflowVersion.objects.filter(
+            status=WorkflowVersionStatus.DRAFT
+        ).count()
+
+        return {
+            **workflows,
+            "pending_versions": pending_versions
+        }

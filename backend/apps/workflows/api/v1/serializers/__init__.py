@@ -6,3 +6,4 @@ from .workflow_node_detail_serializer import WorkflowNodeDetailSerializer #Datos
 from .workflow_transition_detail import WorkflowTransitionDetailSerializer #Relaciones entre nodos y configuración de las condiciones
 from .workflow_version_detail_serializer import WorkflowVersionDetailSerializer #Información, nodos, transiciones y contadores de cada versión
 from .workflow_version_save_serializer import WorkflowVersionSaveSerializer
+from .workflow_sumary_kpis import WorkflowSummaryKpisSerializer

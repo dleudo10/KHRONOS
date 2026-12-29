@@ -17,7 +17,7 @@ from ..serializers import (
     CreateIntervenorMembershipSerializer,
     HandleLeaderSerializer,
     RemoveMemberSerializer,
-)
+) 
 
 from ..repositories.intervenor_repository import IntervenorRepository 
 
@@ -162,7 +162,7 @@ class IntervenorViewSet(SoftDeleteViewSet):
         intervenor = get_object_or_404(Intervenor, pk=pk)
 
         serializer = self.get_serializer(data=request.data)
-        serializer.is_valid(raise_exception=True)
+        serializer.is_valid(raise_exception=True) 
 
         try:
             membership = IntervenorRepository.remove_member(

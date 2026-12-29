@@ -7,3 +7,4 @@ export const useGetIntervenorsSummary = () =>
         queryKey: intervenorKeys.summary(),
         queryFn: ({ signal }) => getSummary({ signal }),
     });
+ 

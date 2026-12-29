@@ -8,7 +8,7 @@ export const ENDPOINTS = {
     list: `${ROOT}/`,
     summary: `${ROOT}/summary/`,
     detail: (id: number) => `${ROOT}/${id}/`,
-    status: (id: number) => `${ROOT}/${id}/status/`,
+    status: (id: number) => `${ROOT}/${id}/status/`, 
     assignableUsers: () => `v1/application-users/`,
 
     members: (id: number) => `${ROOT}/${id}/memberships/`,

@@ -2,7 +2,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { WorkflowKeys } from "./queryKeys";
 import { assertSuccess } from "../../../utils/assertSuccess";
 import type { WorkflowPayload } from "../types/workflow.types";
-import { createWorkflow, updateWorkflow } from "../services/workflows.types";
+import { createWorkflow, updateWorkflow } from "../services/workflows.api";
 
 type SaveArguments = {
     /** Sin `id` crea; con `id` edita. */

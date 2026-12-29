@@ -142,3 +142,11 @@ export const nodeIcon = (type: NodeType): IconName =>
 ;
 
 export type Issue = { nodeId?: number; title: string; message: string };
+
+
+export type WorkflowSummaryKpis = {
+    total_workflows: number;
+    active_workflows: number;
+    inactive_workflows: number;
+    pending_versions: number;
+}

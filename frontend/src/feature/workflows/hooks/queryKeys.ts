@@ -6,5 +6,6 @@
 export const WorkflowKeys = {
     all: ["workflows"] as const,
     list: (filters: object) => [...WorkflowKeys.all, "list", filters] as const,
-    details: (id: number) => [...WorkflowKeys.all, id, "details"] as const
+    details: (id: number) => [...WorkflowKeys.all, id, "details"] as const,
+    summary: () => [...WorkflowKeys.all, "summary"] as const,
 };

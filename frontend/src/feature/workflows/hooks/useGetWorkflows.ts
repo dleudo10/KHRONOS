@@ -1,6 +1,6 @@
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import type { QueryProps } from "../../../types/services.types";
-import { getWorkflows } from "../services/workflows.types";
+import { getWorkflows } from "../services/workflows.api";
 import { WorkflowKeys } from "./queryKeys";
 
 export const useGetWorkflows = ({ page, pageSize, search, isActive }: QueryProps) =>

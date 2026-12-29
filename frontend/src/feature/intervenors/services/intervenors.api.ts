@@ -12,7 +12,7 @@ export const getSummary = async ({ params, signal }: ServiceProps): Promise<ApiR
     const { data } = await http.get<ApiResponse<IntervenorsSummary>>(ENDPOINTS.summary, { params, signal });
     return data;
 };
-
+ 
 export const getIntervenors = async ({ params, signal }: ServiceProps): Promise<ApiResponse<IntervenorsResponse>> => {
     const { data } = await http.get<ApiResponse<IntervenorsResponse>>(ENDPOINTS.list, { params, signal });
     return data;

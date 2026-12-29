@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { WorkflowKeys } from "./queryKeys";
-import { addNewWorkflowVersion } from "../services/workflows.types";
+import { addNewWorkflowVersion } from "../services/workflows.api";
 
 type SaveArguments = {
     id: number;
