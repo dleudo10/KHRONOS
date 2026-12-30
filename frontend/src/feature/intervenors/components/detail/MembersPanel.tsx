@@ -84,10 +84,14 @@ export function MembersPanel({ intervenor }: MembersPanelProps) {
 
     // 1. Agregar miembro. El drawer captura el error y lo muestra dentro del formulario.
     const handleAdd = async (payload: AddMemberPayload) => {
-        await addMember.mutateAsync(payload);
-        setActionError(null);
-        clearFilters();
-        setDrawerOpen(false);
+        try {
+            await addMember.mutateAsync(payload);
+            setActionError(null);
+            clearFilters();
+            setDrawerOpen(false);
+        } catch (e) {
+            console.log(e.response)
+        }
     };
 
     // 2. Nombrar / quitar líder
@@ -136,8 +140,6 @@ export function MembersPanel({ intervenor }: MembersPanelProps) {
                         aria-label="Filtrar usuarios"
                     >
                         <option value="all">Todos</option>
-                        <option value="active">Disponibles</option>
-                        <option value="inactive">No disponibles</option>
                         <option value="leader">Líder</option>
                     </select>
 

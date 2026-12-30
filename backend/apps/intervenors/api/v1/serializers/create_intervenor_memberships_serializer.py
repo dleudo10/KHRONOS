@@ -21,5 +21,15 @@ class CreateIntervenorMembershipSerializer(serializers.ModelSerializer):
             raise serializers.ValidationError({
                 "user": "Este usuario ya pertenece a este interventor."
             })
+            
+        other_exist = IntervenorMembership.objects.filter(
+            user=user,
+            is_active=True,
+        ).first()
+        
+        if other_exist:
+            raise serializers.ValidationError({
+                "user": f"Este usuario se encuentra activo en el grupo {other_exist.intervenor.name}"
+            })
 
         return attrs

@@ -9,7 +9,7 @@ class IntervenorMembership(BaseModel):
     is_leader = models.BooleanField(default=False)
     
     def __str__(self):
-        return f"{self.user} - {self.intervenor_id}"
+        return f"{self.user} - {self.intervenor.name}"
     
     class Meta:
         db_table = "user_intervenor"
